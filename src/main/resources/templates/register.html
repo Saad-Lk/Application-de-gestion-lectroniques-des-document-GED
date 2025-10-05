@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <link th:href = "@{/css/bootstrap.min.css}" rel="stylesheet">
+
+  <title>Title</title>
+</head>
+<body>
+<script type="text/javascript" th:src="@{/js/bootstrap.bundle.min.js}"></script>
+<div class="container p-5">
+  <div class="row">
+    <div class="col-md-6 offset-md-3">
+      <div class="card">
+        <div class="card-header text-center fs-4">Register</div>
+        <div class="card-body">
+          <form  action="/register" method="post">
+            <div class="mb-3">
+              <label>Nom</label>
+              <input type="text" name="nom" class="form-control" required="required">
+            </div>
+
+            <div class="mb-3">
+              <label>Prenom</label>
+              <input type="text" name="prenom" class="form-control" required="required">
+            </div>
+            <div class="mb-3 ">
+              <label>Email</label>
+              <input type="email" name="email" class="form-control" required="required">
+
+            <th:block th:if="${session.alert}">
+              <p class="text-danger" th:text="${session.alert}"></p>
+          <th:block th:text="${#session.removeAttribute('alert')}"></th:block>
+            </th:block>
+
+            
+
+            </div>
+            <div class="mb-3">
+              <label>Mot de passe</label>
+              <input type="password" name="password" class="form-control" id="myInput" required="required" >
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="defaultCheck1" onclick="myFunction()">
+                <label class="form-check-label" for="defaultCheck1">
+                  Afficher Mot de passe
+                </label>
+              </div>
+                <script type="text/javascript">
+                  function myFunction() {
+                    var x = document.getElementById("myInput");
+                    if (x.type === "password") {
+                      x.type = "text";
+                    } else {
+                      x.type = "password";
+                    }
+                  }
+                </script>
+            </div>
+          
+           
+            <button type="submit" class="btn btn-primary col-md-12">Register</button>
+            <p class="mt-3">Vous avez déjà un compte ? <a href="/Singin"> login</a></p>
+          </form>
+          
+        </div>
+       
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+
+</body>
+</html>

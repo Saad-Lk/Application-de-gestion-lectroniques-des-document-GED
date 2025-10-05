@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link th:href = "@{/css/bootstrap.min.css}" rel="stylesheet">
+    <title>Login</title>
+</head>
+<body>
+<script type="text/javascript" th:src="@{/js/bootstrap.bundle.min.js}"></script>
+<section>
+    <div class="container p-5">
+          
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+               
+                <div class="card">
+                    <div class="card-header text-center">Login</div>
+                    <div class="card-body">
+                        <div th:if="${param.error}" class="text-danger text-center">
+							Invalid username & Password</div>
+                            <div th:if="${param.logout}" class="text-success text-center">
+                                Logout Sucessfully</div>
+    
+                        <form action="/login" method="post">
+
+                            <div class="mb-3">
+                                <label>Email</label> <input type="email" name="username" class="form-control">
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label>Mot de passe</label> <input type="password"name="password" class="form-control">
+                            </div>
+                            <button class="btn btn-primary col-md-12">Login</button>
+                        </form>
+                        <a href="register" class="card-link">Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+</body>
+</html>
